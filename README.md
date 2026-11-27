@@ -11,6 +11,8 @@ git clone https://github.com/Miraistarforce/reel-editor.git
 
 インストールもビルドも不要。`index.html` 1枚で動く。
 
+スマホ（iPhoneのSafari・AndroidのChrome）でも使える。Webに置いてスマホで開き、「動画を開く」から写真アプリの動画を選ぶ。書き出し後は「共有・写真に保存」→「ビデオを保存」で写真アプリに入る。自分で置く方法は [CLAUDE.md](CLAUDE.md) の「デプロイ」を参照（Cloudflare Workersに `npx wrangler deploy` するだけ）。
+
 ## 使い方
 
 1. `index.html` を **Chrome** で開く（ダブルクリックでOK。サーバー不要・動画はPCの外に出ない）

@@ -3,11 +3,23 @@
 ## 技術仕様
 
 - `index.html` 1枚だけ（HTML＋CSS＋素のJS、ビルドなし・外部ライブラリなし）。Google Fontsだけ読み込む
-- ローカルで `file://` で開いて使う。サーバー不要（静的ファイルなので、どこかに置いて公開することもできる）
+- ローカルで `file://` で開いても、Webに置いても動く（サーバー処理なし・動画は端末の外に出ない）
+- スマホ対応：幅820px以下は縦1列（プレビューを上に固定）。書き出し後は Web Share API で共有メニュー →「ビデオを保存」で写真アプリへ。iPhoneはタップ直後でないと再生・音声が許可されないため、`exportVideo()` の先頭（awaitより前）で解除している。動画要素を `display:none` にしない（iPhoneでcanvasに描けなくなる）
+
+## デプロイ
+
+Cloudflare Workers の静的アセット配信（`wrangler.jsonc`、配信対象から外すものは `.assetsignore`）。
+
+```bash
+npx wrangler deploy
+```
+
+- 作者の環境では `https://reel.miraistarforce.com/` に置いている（Cloudflare Zero Trust Access で本人だけ閲覧可）。フォークして使う場合は `wrangler.jsonc` の `routes` を自分のドメインに変えるか削除する（削除すると `*.workers.dev` で公開される）
+- GitHubにpushしても反映されない。変更したら上のコマンドで手動デプロイする
 - プレビュー：1080×1920 の canvas に動画（cover表示）と文字レイヤーを毎フレーム描画
 - 書き出し：`canvas.captureStream(30)` ＋ 動画の音声（WebAudio経由）を `MediaRecorder` で実時間録画。Chromeは `video/mp4`（H.264＋AAC）、非対応時はWebM
 - 自動保存：localStorage（キー `reelEditor.project.v1`）
-- 動作確認：Chromium で読込・ドラッグ・書式変更・undo/redo・MP4書き出しを確認済み
+- 動作確認：Chromium で読込・ドラッグ・書式変更・undo/redo・MP4書き出しを確認済み。WebKit（iPhone幅390px）で表示とMP4書き出し（H.264＋AAC、音声入り）を確認済み。iPhone実機は未確認
 
 ## Claudeが動画を作るときのルール（重要）
 
