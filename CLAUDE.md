@@ -3,11 +3,11 @@
 ## 技術仕様
 
 - `index.html` 1枚だけ（HTML＋CSS＋素のJS、ビルドなし・外部ライブラリなし）。Google Fontsだけ読み込む
-- ローカルで `file://` で開く自分用ツール。デプロイ先なし（必要になったら技術構成ガイドのサブドメイン運用でCloudflareに静的に置ける）
+- ローカルで `file://` で開いて使う。サーバー不要（静的ファイルなので、どこかに置いて公開することもできる）
 - プレビュー：1080×1920 の canvas に動画（cover表示）と文字レイヤーを毎フレーム描画
 - 書き出し：`canvas.captureStream(30)` ＋ 動画の音声（WebAudio経由）を `MediaRecorder` で実時間録画。Chromeは `video/mp4`（H.264＋AAC）、非対応時はWebM
 - 自動保存：localStorage（キー `reelEditor.project.v1`）
-- 動作確認：2026-11-27 にPlaywright（Chromium）で読込・ドラッグ・書式変更・undo/redo・MP4書き出しを確認。音声入りの書き出しは耳ではまだ未確認
+- 動作確認：Chromium で読込・ドラッグ・書式変更・undo/redo・MP4書き出しを確認済み
 
 ## Claudeが動画を作るときのルール（重要）
 

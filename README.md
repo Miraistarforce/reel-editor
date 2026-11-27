@@ -1,6 +1,15 @@
 # リール文字エディタ
 
-Instagramリール（縦型ショート動画 1080×1920）の文字を、あとから手で調整するための自分用ツール。
+Instagramリール（縦型ショート動画 1080×1920）の文字を、あとから手で調整するためのブラウザツール。
+AI（Claudeなど）に動画編集と文字入れの下書きをしてもらい、仕上げの「文字の大きさ・フォント・色・位置」を自分の手で直す、という使い方を想定している。
+
+## はじめ方
+
+```bash
+git clone https://github.com/Miraistarforce/reel-editor.git
+```
+
+インストールもビルドも不要。`index.html` 1枚で動く。
 
 ## 使い方
 
@@ -27,7 +36,9 @@ Instagramリール（縦型ショート動画 1080×1920）の文字を、あと
 **Claudeに文字を動画へ焼き付けさせない**のがポイント。焼き付けると後から直せない。
 Claudeへの頼み方と `project.json` の書式は [CLAUDE.md](CLAUDE.md) を参照。
 
-例：`sample/` に動画と設定のサンプルがある。
+このリポジトリをClaude Codeで開くと `CLAUDE.md` が自動で読まれるので、「この動画をリール用に編集して」と頼むだけでこの分担どおりに出力してくれる。
+
+まず試すなら、`sample/` の `sample.mp4` と `project.json` を画面にドロップする。
 
 ## 注意
 
@@ -35,3 +46,7 @@ Claudeへの頼み方と `project.json` の書式は [CLAUDE.md](CLAUDE.md) を�
 - 書き出しはChromeならMP4。古いブラウザではWebMになる
 - 設定はブラウザに自動保存されるが、動画ファイルは開き直しが必要
 - フォントはGoogle Fontsから読むため、ネット接続が必要
+
+## ライセンス
+
+MIT License（[LICENSE](LICENSE)）
