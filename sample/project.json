@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "video": "sample.mp4",
+  "layers": [
+    { "id": "title", "text": "AIで仕事が\n3倍速くなった話", "start": 0, "end": 2.5,
+      "x": 0.5, "y": 0.3, "fontFamily": "Dela Gothic One", "fontWeight": 400, "fontSize": 120,
+      "color": "#ffffff", "strokeColor": "#1a3cff", "strokeWidth": 14, "animation": "pop" },
+    { "id": "point1", "text": "① 議事録は全部AIに任せる", "start": 2.5, "end": 5,
+      "x": 0.5, "y": 0.7, "fontFamily": "Noto Sans JP", "fontWeight": 900, "fontSize": 72,
+      "color": "#ffe14d", "strokeColor": "#000000", "strokeWidth": 10,
+      "bgColor": "#000000", "bgOpacity": 0.5, "animation": "slideUp" },
+    { "id": "cta", "text": "保存して見返してね", "start": 3.5, "end": 5,
+      "x": 0.5, "y": 0.45, "fontFamily": "Zen Maru Gothic", "fontWeight": 900, "fontSize": 80,
+      "color": "#ff5c8a", "strokeColor": "#ffffff", "strokeWidth": 8, "animation": "typewriter" }
+  ]
+}
